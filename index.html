@@ -1,10 +1,15 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DRAMAP — Renovation estimate studio</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DRAMAP 3D · Oak & Stone</title>
 <link rel="stylesheet" href="style.css">
-<header><a class="brand" href="./"><i>◈</i> DRAMAP</a><span>Renovation estimate studio</span><button id="export" class="primary">↓ Export proposal</button></header>
-<main><div class="intro"><div><p class="label">PROJECT WORKSPACE</p><h1>Oak & Stone Kitchen</h1><p>Mark work directly on the room photo and build your renovation estimate.</p></div><label class="button">↑ Upload room photo<input id="upload" type="file" accept="image/*" hidden></label></div>
-<div class="layout"><section class="photo-panel"><div class="bar"><strong>Room photo</strong><button id="add">＋ Add marker</button></div><div id="canvas"><img id="room" src="kitchen.jpg" alt="Oak and marble kitchen"><div id="markers"></div></div><p id="hint" class="hint">Select a marker to edit its estimate item.</p></section>
-<aside><div class="bar"><strong>Estimate</strong><span id="count"></span></div><div id="items"></div><div class="total"><span>Estimated total</span><strong id="total"></strong></div><p class="hint">USD · Labor and materials as entered</p></aside></div>
+<header><a class="brand" href="#"><i>◈</i> DRAMAP <sup>3D</sup></a><span>Furniture studio</span><button id="export" hidden class="primary">↓ PDF</button><button id="lang">RU</button></header>
+<main><div class="intro"><div><p class="label">PROJECT WORKSPACE</p><h1>Oak & Stone Kitchen</h1><p>Select furniture in the photo to explore its construction.</p></div><div class="switch"><button id="models" class="selected">3D furniture</button><button id="estimate">Estimate</button></div></div><div id="estTools" hidden><label class="button">↑ Upload room photo<input id="upload" type="file" accept="image/*" hidden></label></div>
+<div class="layout furniture" id="layout"><section class="photo-panel"><div class="bar"><strong>Room photo</strong><span id="badge">6 MODELS</span><button hidden id="add">＋ Add marker</button></div><div id="canvas"><img id="room" src="kitchen.jpg" alt="Oak and marble kitchen"><div id="map"></div><div hidden id="markers"></div></div><p class="hint" id="approx"></p><p hidden id="hint" class="hint">Select a marker to edit its estimate item.</p></section>
+<aside id="catalog"></aside><aside hidden id="costs"><div class="bar"><strong>Estimate</strong><span id="count"></span></div><div id="items"></div><div class="total"><span>Estimated total</span><strong id="total"></strong></div><p class="hint">USD · Labor and materials as entered</p></aside></div>
 <section id="proposal"><h1>Renovation proposal</h1><h2>Oak & Stone Kitchen</h2><img id="printPhoto" alt="Project room"><ol id="printItems"></ol><p id="printTotal"></p></section></main>
 <dialog id="editor"><form id="form"><h2>Estimate item</h2><label>Work description<input name="title" required maxlength="80"></label><label>Quantity<input name="qty" type="number" step=".01" min=".01" max="1000000" required></label><label>Unit<input name="unit" maxlength="20" required></label><label>Rate per unit (USD)<input name="rate" type="number" step=".01" min="0" max="1000000" required></label><div class="actions"><button type="button" id="remove">Remove</button><button type="button" id="cancel">Cancel</button><button class="primary">Save item</button></div></form></dialog>
-<script src="app.js"></script></html>
+<dialog id="explorer">
+<div class="topline"><button id="back">←</button><strong id="modelTitle"></strong><button id="spec">↓ CSV</button></div>
+<div class="viewbody"><div id="stage"><div id="viewport"></div><div id="tips"></div><div class="tools"><button id="minus">−</button><button id="plus">+</button><button id="reset">⌂</button></div>
+<div class="slider"><button id="play" class="primary"></button><input id="spread" aria-label="Explode" type="range" min="0" max="100" value="0"><b id="percent"></b></div></div>
+<div id="parts"><div id="summary"></div><div id="partlist"></div></div></div></dialog>
+<script src="kitchen-data.js"></script><script src="app.js"></script><script src="viewer.js"></script></html>
